@@ -1,6 +1,6 @@
 # Production deployment on the Manuflow VPS
 
-The production checkout is `/opt/knockoutclub` on branch `main`. Docker Compose runs a separate PostgreSQL 16 database and the Next.js app on host port `127.0.0.1:3001`. The existing Manuflow Caddy container reaches the app through the shared `manuflow_proxy` Docker network and serves HTTPS at `https://knockoutclub.id`.
+The production checkout is `/opt/knockoutclub` on branch `main`. Docker Compose runs a separate PostgreSQL 16 database and the Next.js app on host port `127.0.0.1:3001`. The existing Manuflow Caddy container reaches the app through the shared `manuflow_proxy` Docker network and serves HTTPS at `https://knockoutclub.id`. The live Caddyfile is overwritten by every Manuflow deployment, so the durable Knockout Club routes are in `mulki214/manuflow` at `deploy/production/Caddyfile` on both `staging` and `main`.
 
 ## Initial setup
 
@@ -16,7 +16,7 @@ docker compose --env-file .env.production -f compose.production.yaml run --rm mi
 docker compose --env-file .env.production -f compose.production.yaml up -d web
 ```
 
-Append `deploy/production/Caddyfile.snippet` to `/opt/manuflow/deploy/production/Caddyfile`. Validate with `docker exec manuflow-caddy-1 caddy validate --config /etc/caddy/Caddyfile`, then reload with `docker exec manuflow-caddy-1 caddy reload --config /etc/caddy/Caddyfile`. Check `https://koc.103.93.134.27.nip.io` after the certificate is issued.
+The Manuflow Caddyfile already contains the Knockout Club routes. If restoring the live Caddyfile during an incident, append `deploy/production/Caddyfile.snippet` and `deploy/production/Caddyfile.official.snippet`, validate with `docker exec manuflow-caddy-1 caddy validate --config /etc/caddy/Caddyfile`, then reload with `docker exec manuflow-caddy-1 caddy reload --config /etc/caddy/Caddyfile`. A live-only change is temporary; update the Manuflow repository for lasting changes.
 
 ## Updates from main
 
